@@ -1,1259 +1,231 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRIVEMATE — Sewa Kereta dari Pemilik Berdekatan Anda</title>
-  <meta name="description" content="Sewa kereta terus dari pemilik di kawasan anda, atau siarkan kereta sendiri dan mula jana pendapatan. Mudah, telus, dilindungi insurans." />
-  <meta property="og:title" content="DRIVEMATE — Car Sharing Malaysia" />
-  <meta property="og:description" content="Sewa kereta dari pemilik berdekatan. Atau siarkan kereta anda. Mula hari ini." />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    /* ─── RESET & BASE ─── */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --navy:   #0D1B2A;
-      --navy2:  #1B2D42;
-      --navy3:  #253D57;
-      --gold:   #C9A84C;
-      --gold2:  #E8C46A;
-      --gold3:  #F5DFA0;
-      --cream:  #FAF7F2;
-      --cream2: #F0EBE1;
-      --slate:  #4A6080;
-      --slate2: #6B85A0;
-      --green:  #27AE60;
-      --red:    #C0392B;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
-      --radius-sm:  8px;
-      --radius-md:  12px;
-      --radius-lg:  20px;
-      --radius-xl:  28px;
-      --shadow-card: 0 2px 16px rgba(13,27,42,0.08);
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      background: var(--cream);
-      color: var(--navy);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-    img { display: block; max-width: 100%; }
-    a { text-decoration: none; color: inherit; }
-    button { font-family: var(--font-body); cursor: pointer; }
-
-    /* ─── UTILITIES ─── */
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-    .section-eyebrow {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 700; letter-spacing: -1px; line-height: 1.2; color: var(--navy);
-    }
-    .section-sub {
-      font-size: 0.95rem; color: var(--slate);
-      line-height: 1.75; margin-top: 0.6rem; font-weight: 300; max-width: 520px;
-    }
-
-    /* ─── NAVBAR ─── */
-    .navbar {
-      position: sticky; top: 0; z-index: 999;
-      background: rgba(13,27,42,0.97);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(201,168,76,0.1);
-    }
-    .navbar-inner {
-      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
-      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-    }
-    .nav-logo {
-      font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
-      color: #fff; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-    }
-    .nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-bottom: 2px; }
-    .nav-logo-sub { font-family: var(--font-body); font-size: 0.85rem; font-weight: 300; color: var(--gold); margin-left: 2px; }
-    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
-    .nav-links a { color: rgba(255,255,255,0.6); font-size: 0.875rem; font-weight: 400; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--gold2); }
-    .nav-right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
-    .lang-toggle { display: flex; gap: 3px; }
-    .lang-btn {
-      background: transparent; border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.45); padding: 4px 10px; border-radius: 5px;
-      font-size: 0.72rem; font-weight: 600; transition: all 0.2s;
-    }
-    .lang-btn.active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-    .nav-cta {
-      background: var(--gold); color: var(--navy); border: none;
-      padding: 0.5rem 1.3rem; border-radius: 7px; font-size: 0.875rem; font-weight: 600;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
-    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
-    .nav-hamburger span { display: block; width: 22px; height: 2px; background: rgba(255,255,255,0.7); border-radius: 2px; transition: all 0.3s; }
-
-    /* ─── HERO ─── */
-    .hero {
-      min-height: 94vh; background: var(--navy); position: relative;
-      display: flex; flex-direction: column; justify-content: center;
-      align-items: center; text-align: center; padding: 6rem 2rem 5rem; overflow: hidden;
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
-      background-size: 64px 64px; pointer-events: none;
-    }
-    .hero-glow {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .hero-badge {
-      position: relative; display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
-      color: var(--gold2); padding: 6px 18px; border-radius: 100px;
-      font-size: 0.78rem; font-weight: 500; margin-bottom: 1.75rem;
-      animation: fadeUp 0.5s ease both;
-    }
-    .badge-pulse {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.75)} }
-    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-
-    .hero h1 {
-      position: relative; font-family: var(--font-display);
-      font-size: clamp(3rem, 7.5vw, 5.5rem); font-weight: 900;
-      color: #fff; line-height: 1.05; letter-spacing: -2px; max-width: 800px;
-      animation: fadeUp 0.6s ease 0.1s both;
-    }
-    .hero h1 .accent { color: var(--gold); }
-    .hero-sub {
-      position: relative; font-size: 1.05rem; color: rgba(255,255,255,0.55);
-      max-width: 500px; margin: 1.5rem auto 0; line-height: 1.8; font-weight: 300;
-      animation: fadeUp 0.6s ease 0.2s both;
-    }
-    .hero-sub strong { color: rgba(255,255,255,0.85); font-weight: 500; }
-
-    /* Search widget */
-    .search-widget {
-      position: relative; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg);
-      padding: 1.5rem; max-width: 660px; width: 100%; margin: 2.5rem auto 0;
-      animation: fadeUp 0.6s ease 0.3s both;
-    }
-    .search-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
-    .sf { display: flex; flex-direction: column; gap: 6px; }
-    .sf label { font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; text-transform: uppercase; }
-    .sf input, .sf select {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      color: #fff; padding: 10px 14px; border-radius: var(--radius-sm);
-      font-size: 0.875rem; font-family: var(--font-body); outline: none;
-      transition: border-color 0.2s;
-    }
-    .sf input::placeholder { color: rgba(255,255,255,0.3); }
-    .sf select option { background: var(--navy2); }
-    .sf input:focus, .sf select:focus { border-color: var(--gold); }
-    .search-go {
-      background: var(--gold); color: var(--navy); border: none;
-      padding: 10px 22px; border-radius: var(--radius-sm);
-      font-size: 0.875rem; font-weight: 600; height: 42px;
-      transition: background 0.2s, transform 0.15s; white-space: nowrap;
-    }
-    .search-go:hover { background: var(--gold2); transform: translateY(-1px); }
-
-    .location-pills {
-      position: relative; display: flex; gap: 0.5rem; flex-wrap: wrap;
-      justify-content: center; margin-top: 1rem;
-      animation: fadeUp 0.6s ease 0.4s both;
-    }
-    .location-pills span { font-size: 0.72rem; color: rgba(255,255,255,0.3); align-self: center; }
-    .pill-btn {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.55); padding: 5px 14px; border-radius: 100px;
-      font-size: 0.78rem; transition: all 0.2s;
-    }
-    .pill-btn:hover { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.3); color: var(--gold2); }
-
-    .hero-stats {
-      position: relative; display: flex; gap: 3rem; justify-content: center;
-      flex-wrap: wrap; margin-top: 3rem;
-      animation: fadeUp 0.6s ease 0.45s both;
-    }
-    .hs { text-align: center; }
-    .hs-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--gold); }
-    .hs-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
-    .hs-divider { width: 1px; background: rgba(255,255,255,0.08); align-self: stretch; }
-
-    /* ─── BENEFITS ─── */
-    .benefits { padding: 5rem 0; }
-    .benefits-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem; margin-top: 3rem;
-    }
-    .benefit-card {
-      background: #fff; border: 1px solid rgba(13,27,42,0.08);
-      border-radius: var(--radius-lg); padding: 1.75rem;
-      position: relative; overflow: hidden;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .benefit-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: var(--gold); transform: scaleX(0); transform-origin: left;
-      transition: transform 0.3s;
-    }
-    .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
-    .benefit-card:hover::before { transform: scaleX(1); }
-    .benefit-icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: rgba(201,168,76,0.1); display: flex; align-items: center;
-      justify-content: center; font-size: 1.4rem; margin-bottom: 1rem;
-    }
-    .benefit-title { font-weight: 600; font-size: 1rem; color: var(--navy); margin-bottom: 0.4rem; }
-    .benefit-desc { font-size: 0.85rem; color: var(--slate); line-height: 1.65; font-weight: 300; }
-
-    /* ─── HOW IT WORKS ─── */
-    .how-section { padding: 5rem 0; }
-    .steps-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(13,27,42,0.1); margin: 2rem 0 0; }
-    .step-tab {
-      background: transparent; border: none; border-bottom: 3px solid transparent;
-      padding: 0.7rem 1.5rem; font-size: 0.875rem; font-weight: 500;
-      color: var(--slate); transition: all 0.2s; margin-bottom: -1px;
-    }
-    .step-tab.active { border-bottom-color: var(--gold); color: var(--navy); }
-    .step-tab:hover:not(.active) { color: var(--navy3); }
-    .step-panel { display: none; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; padding: 2.5rem 0; }
-    .step-panel.active { display: grid; }
-    .step-visual {
-      background: var(--navy); border-radius: var(--radius-xl); height: 280px;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
-    }
-    .step-visual-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(201,168,76,0.05) 1px,transparent 1px),
-                        linear-gradient(90deg,rgba(201,168,76,0.05) 1px,transparent 1px);
-      background-size: 30px 30px;
-    }
-    .step-num-bg {
-      font-family: var(--font-display); font-size: 9rem; font-weight: 900;
-      color: rgba(201,168,76,0.08); position: absolute; bottom: -20px; right: 10px; line-height: 1;
-      user-select: none;
-    }
-    .step-icon { position: relative; z-index: 1; font-size: 4.5rem; }
-    .step-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
-    .step-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 0.75rem; }
-    .step-desc { font-size: 0.9rem; color: var(--slate); line-height: 1.8; font-weight: 300; }
-    .step-features { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 9px; }
-    .step-feat { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--slate); }
-    .feat-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-
-    /* ─── CARS ─── */
-    .cars-section { background: var(--cream2); padding: 5rem 0; }
-    .filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0; }
-    .filter-btn {
-      background: #fff; border: 1px solid rgba(13,27,42,0.1); color: var(--slate);
-      padding: 7px 18px; border-radius: 100px; font-size: 0.8rem; font-weight: 500;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
-    .car-card {
-      background: #fff; border-radius: var(--radius-lg);
-      border: 1px solid rgba(13,27,42,0.07); overflow: hidden;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .car-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
-    .car-thumb {
-      height: 155px; display: flex; align-items: center; justify-content: center;
-      font-size: 3.8rem; position: relative;
-    }
-    .car-thumb-eco  { background: #E1F5EE; }
-    .car-thumb-suv  { background: #FAEEDA; }
-    .car-thumb-mpv  { background: #E6F1FB; }
-    .car-thumb-ev   { background: #EEEDFE; }
-    .car-thumb-lux  { background: #FAECE7; }
-    .avail-badge {
-      position: absolute; top: 10px; left: 10px;
-      background: var(--green); color: #fff;
-      font-size: 0.65rem; font-weight: 600; padding: 3px 9px; border-radius: 4px;
-    }
-    .car-body { padding: 1rem 1.1rem; }
-    .car-name { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
-    .car-location { font-size: 0.78rem; color: var(--slate2); margin-top: 2px; }
-    .car-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
-    .car-price { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--navy); }
-    .car-price span { font-family: var(--font-body); font-size: 0.72rem; font-weight: 400; color: var(--slate2); }
-    .car-rating { font-size: 0.78rem; color: var(--gold); }
-    .car-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 0.65rem; }
-    .car-tag {
-      background: rgba(13,27,42,0.06); color: var(--navy3);
-      font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; font-weight: 500;
-    }
-
-    /* ─── CALCULATOR ─── */
-    .calc-section {
-      background: var(--navy); border-radius: var(--radius-xl);
-      margin: 0 1.5rem; padding: 5rem 3rem;
-    }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 3rem; align-items: start; }
-    .calc-label {
-      display: block; font-size: 0.72rem; font-weight: 600;
-      color: rgba(255,255,255,0.38); letter-spacing: 1.5px;
-      text-transform: uppercase; margin-bottom: 0.4rem; margin-top: 1.25rem;
-    }
-    .calc-label:first-child { margin-top: 0; }
-    .range-row { display: flex; align-items: center; gap: 12px; }
-    .range-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; }
-    .range-val { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--gold); min-width: 70px; text-align: right; }
-    .calc-select {
-      width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      color: #fff; padding: 10px 14px; border-radius: var(--radius-sm);
-      font-size: 0.875rem; font-family: var(--font-body); outline: none;
-    }
-    .calc-select option { background: var(--navy2); }
-    .calc-results {
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.2);
-      border-radius: var(--radius-lg); padding: 2rem;
-    }
-    .cr-label { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-bottom: 0.5rem; }
-    .cr-big { font-family: var(--font-display); font-size: 3rem; font-weight: 900; color: var(--gold); line-height: 1; }
-    .cr-unit { font-size: 0.9rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
-    .cr-rows { margin-top: 1.5rem; }
-    .cr-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.85rem; }
-    .cr-row:last-child { border-bottom: none; }
-    .cr-row-k { color: rgba(255,255,255,0.42); font-weight: 300; }
-    .cr-row-v { color: #fff; font-weight: 500; }
-    .cr-note { font-size: 0.72rem; color: rgba(255,255,255,0.22); margin-top: 1rem; font-style: italic; line-height: 1.5; }
-    .cr-btn {
-      width: 100%; background: var(--gold); color: var(--navy); border: none;
-      padding: 0.9rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;
-      margin-top: 1.25rem; transition: background 0.2s;
-    }
-    .cr-btn:hover { background: var(--gold2); }
-
-    /* ─── MAP ─── */
-    .map-section { padding: 5rem 0; }
-    .map-wrap {
-      background: var(--navy); border-radius: var(--radius-xl);
-      margin-top: 2rem; position: relative; overflow: hidden;
-      min-height: 420px;
-    }
-    .map-legend {
-      position: absolute; top: 16px; left: 16px;
-      background: rgba(13,27,42,0.92); border: 1px solid rgba(201,168,76,0.18);
-      border-radius: 10px; padding: 12px 16px; z-index: 10;
-    }
-    .legend-row { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: rgba(255,255,255,0.65); margin-bottom: 6px; }
-    .legend-row:last-child { margin-bottom: 0; }
-    .ldot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .map-stat-box {
-      position: absolute; top: 16px; right: 16px;
-      background: rgba(13,27,42,0.92); border: 1px solid rgba(201,168,76,0.18);
-      border-radius: 10px; padding: 12px 16px; z-index: 10; text-align: center;
-    }
-    .msb-num { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--gold); }
-    .msb-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.4); }
-    .map-city-info {
-      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-      background: rgba(27,45,66,0.97); border: 1px solid rgba(201,168,76,0.22);
-      border-radius: 12px; padding: 12px 18px; text-align: center; z-index: 10;
-      min-width: 200px;
-    }
-    .mci-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #fff; }
-    .mci-stats { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 4px; }
-    .mci-btn {
-      display: inline-block; margin-top: 8px; background: var(--gold);
-      color: var(--navy); padding: 5px 14px; border-radius: 5px;
-      font-size: 0.72rem; font-weight: 600; border: none; cursor: pointer;
-    }
-    svg .city-pin { cursor: pointer; }
-    svg .city-pin circle { transition: r 0.2s; }
-    svg .city-pin:hover circle.outer { r: 14; }
-
-    /* ─── TESTIMONIALS ─── */
-    .testi-section { background: var(--cream2); padding: 5rem 0; }
-    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
-    .testi-card {
-      background: #fff; border-radius: var(--radius-lg);
-      border: 1px solid rgba(13,27,42,0.07); padding: 1.5rem;
-      transition: transform 0.25s;
-    }
-    .testi-card:hover { transform: translateY(-4px); }
-    .tc-stars { color: var(--gold); letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 0.75rem; }
-    .tc-quote { font-size: 0.875rem; color: var(--navy); line-height: 1.7; font-weight: 300; font-style: italic; margin-bottom: 1rem; }
-    .tc-author { display: flex; align-items: center; gap: 10px; }
-    .tc-av {
-      width: 38px; height: 38px; border-radius: 50%; display: flex;
-      align-items: center; justify-content: center; font-size: 0.8rem;
-      font-weight: 600; color: #fff; flex-shrink: 0;
-    }
-    .tc-name { font-size: 0.875rem; font-weight: 600; color: var(--navy); }
-    .tc-role { font-size: 0.72rem; color: var(--slate2); font-weight: 300; }
-
-    /* ─── FAQ ─── */
-    .faq-section { padding: 5rem 0; }
-    .faq-inner { max-width: 760px; margin: 0 auto; }
-    .faq-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0; }
-    .faq-tab-btn {
-      background: #fff; border: 1px solid rgba(13,27,42,0.1); color: var(--slate);
-      padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 500;
-      transition: all 0.2s;
-    }
-    .faq-tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .faq-list { margin-top: 0.5rem; }
-    .faq-item { border-bottom: 1px solid rgba(13,27,42,0.09); }
-    .faq-q {
-      width: 100%; background: transparent; border: none; text-align: left;
-      padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.95rem; font-weight: 500; color: var(--navy); gap: 1rem; cursor: pointer;
-    }
-    .faq-icon {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: rgba(13,27,42,0.06); display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0; transition: background 0.2s, transform 0.3s;
-      font-size: 1rem; color: var(--slate); line-height: 1;
-    }
-    .faq-q.open .faq-icon { background: var(--gold); color: var(--navy); transform: rotate(45deg); }
-    .faq-answer { overflow: hidden; max-height: 0; transition: max-height 0.35s ease; }
-    .faq-answer.open { max-height: 400px; }
-    .faq-answer-inner { padding: 0 0 1.25rem; font-size: 0.875rem; color: var(--slate); line-height: 1.75; font-weight: 300; }
-    .faq-more { text-align: center; margin-top: 2.5rem; }
-    .faq-more-btn {
-      background: transparent; border: 1.5px solid var(--navy); color: var(--navy);
-      padding: 0.75rem 2rem; border-radius: var(--radius-sm); font-size: 0.875rem;
-      font-weight: 500; transition: all 0.2s;
-    }
-    .faq-more-btn:hover { background: var(--navy); color: #fff; }
-
-    /* ─── APP SECTION ─── */
-    .app-section {
-      background: var(--navy); border-radius: var(--radius-xl);
-      margin: 2rem 1.5rem; padding: 4.5rem 3.5rem;
-      display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
-      position: relative; overflow: hidden;
-    }
-    .app-bg {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),
-                        linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);
-      background-size: 44px 44px; pointer-events: none;
-    }
-    .app-content { position: relative; }
-    .app-features { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
-    .app-feat { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: rgba(255,255,255,0.6); }
-    .af-check {
-      width: 20px; height: 20px; border-radius: 50%;
-      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 0.65rem; color: var(--gold);
-    }
-    .dl-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
-    .dl-btn {
-      background: rgba(255,255,255,0.95); color: var(--navy); border: none;
-      border-radius: 10px; padding: 0.75rem 1.5rem;
-      display: flex; align-items: center; gap: 10px;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .dl-btn:hover { transform: translateY(-2px); background: #fff; }
-    .dl-icon { font-size: 1.5rem; line-height: 1; }
-    .dl-sub { font-size: 0.65rem; color: var(--slate); display: block; }
-    .dl-name { font-size: 0.9rem; font-weight: 600; display: block; }
-    .app-phone-wrap { position: relative; flex-shrink: 0; }
-    .phone-frame {
-      width: 210px; background: var(--navy2);
-      border: 2px solid rgba(201,168,76,0.2); border-radius: 32px; overflow: hidden;
-    }
-    .phone-notch { width: 75px; height: 20px; background: var(--navy); border-radius: 0 0 12px 12px; margin: 0 auto; }
-    .phone-screen { padding: 0.75rem; }
-    .ps-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .ps-logo { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #fff; }
-    .ps-logo span { color: var(--gold); }
-    .ps-avatar { width: 26px; height: 26px; border-radius: 8px; background: rgba(201,168,76,0.15); }
-    .ps-search { background: rgba(255,255,255,0.07); border-radius: 7px; padding: 7px 10px; font-size: 0.68rem; color: rgba(255,255,255,0.3); margin-bottom: 10px; }
-    .ps-card { background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; margin-bottom: 7px; }
-    .ps-card-img { height: 72px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-    .psi-1 { background: linear-gradient(135deg,#1D4E3A,#2A7055); }
-    .psi-2 { background: linear-gradient(135deg,#3A2800,#7A5500); }
-    .ps-card-body { padding: 7px 9px; }
-    .pscb-name { font-size: 0.68rem; font-weight: 600; color: #fff; }
-    .pscb-meta { display: flex; justify-content: space-between; margin-top: 2px; }
-    .pscb-price { font-size: 0.65rem; color: var(--gold); font-weight: 600; }
-    .pscb-stars { font-size: 0.62rem; color: rgba(255,255,255,0.35); }
-    .ps-cta {
-      width: 100%; background: var(--gold); color: var(--navy); border: none;
-      border-radius: 7px; padding: 8px; font-size: 0.72rem; font-weight: 600;
-      margin-top: 4px; font-family: var(--font-body);
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--navy); color: #fff;
-      padding: 3.5rem 2.5rem 2rem; border-radius: 24px 24px 0 0; margin-top: 1rem;
-    }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
-    .footer-logo { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; }
-    .footer-logo span { color: var(--gold); }
-    .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.35); margin-top: 0.3rem; }
-    .footer-about { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.65; margin-top: 0.75rem; font-weight: 300; max-width: 270px; }
-    .social-icons { display: flex; gap: 8px; margin-top: 1.25rem; }
-    .soc-btn {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; color: rgba(255,255,255,0.45);
-      transition: all 0.2s;
-    }
-    .soc-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-    .footer-col h4 { font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 1rem; }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 0.55rem; }
-    .footer-col ul a { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-weight: 300; transition: color 0.2s; }
-    .footer-col ul a:hover { color: var(--gold2); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.22); font-weight: 300; }
-    .footer-badges { display: flex; gap: 0.5rem; }
-    .f-badge {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      color: rgba(255,255,255,0.45); padding: 5px 12px; border-radius: 6px;
-      font-size: 0.72rem; font-weight: 500; transition: all 0.2s;
-    }
-    .f-badge:hover { background: rgba(255,255,255,0.1); color: #fff; }
-
-    /* ─── DUAL CTA ─── */
-    .dual-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 820px; margin: 5rem auto; padding: 0 2rem; }
-    .dcta { border-radius: var(--radius-xl); padding: 2.5rem 2rem; text-align: center; transition: transform 0.25s; }
-    .dcta:hover { transform: translateY(-4px); }
-    .dcta-guest { background: var(--navy); color: #fff; }
-    .dcta-host  { background: var(--gold); color: var(--navy); }
-    .dcta-icon  { font-size: 2.8rem; margin-bottom: 0.75rem; }
-    .dcta-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .dcta-desc  { font-size: 0.875rem; opacity: 0.65; line-height: 1.6; font-weight: 300; }
-    .dcta-btn   { display: inline-block; margin-top: 1.5rem; padding: 0.65rem 1.5rem; border-radius: 7px; font-size: 0.875rem; font-weight: 600; border: none; cursor: pointer; font-family: var(--font-body); transition: opacity 0.2s; }
-    .dcta-guest .dcta-btn { background: var(--gold); color: var(--navy); }
-    .dcta-host  .dcta-btn { background: var(--navy); color: #fff; }
-
-    /* ─── MOBILE MENU ─── */
-    .mobile-menu {
-      display: none; position: fixed; inset: 0; background: var(--navy); z-index: 998;
-      flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: rgba(255,255,255,0.7); font-size: 1.25rem; font-weight: 500; }
-    .mobile-menu-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; font-size: 1.8rem; color: rgba(255,255,255,0.6); cursor: pointer; }
-
-    /* ─── SCROLL REVEAL ─── */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .nav-hamburger { display: flex; }
-      .step-panel.active { grid-template-columns: 1fr; }
-      .calc-grid { grid-template-columns: 1fr; }
-      .app-section { grid-template-columns: 1fr; }
-      .app-phone-wrap { display: none; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .dual-cta { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .hero { padding: 5rem 1.25rem 4rem; }
-      .search-row { grid-template-columns: 1fr; gap: 8px; }
-      .hero-stats { gap: 1.5rem; }
-      .hs-divider { display: none; }
-      .calc-section { margin: 0 0.75rem; padding: 3rem 1.5rem; }
-      .app-section { margin: 1rem 0.75rem; padding: 2.5rem 1.5rem; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .benefits-grid, .cars-grid { grid-template-columns: 1fr; }
-      .steps-tabs { overflow-x: auto; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZ Pandu - Sewa Kereta Mudah & Pantas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
 </head>
-<body>
+<body class="bg-gray-50">
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
-    <a href="#cars" onclick="toggleMenu()" data-bm="Sewa Kereta" data-en="Rent a Car">Sewa Kereta</a>
-    <a href="#calc" onclick="toggleMenu()" data-bm="Jadi Host" data-en="Become a Host">Jadi Host</a>
-    <a href="#faq" onclick="toggleMenu()" data-bm="Soalan Lazim" data-en="FAQ">Soalan Lazim</a>
-    <a href="#app" onclick="toggleMenu()" data-bm="Muat Turun App" data-en="Download App">Muat Turun App</a>
-  </div>
-
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <div class="nav-logo">
-        <div class="nav-logo-dot"></div>
-        DRIVEMATE<span class="nav-logo-sub">.my</span>
-      </div>
-      <ul class="nav-links">
-        <li><a href="#cars"     data-bm="Sewa Kereta"  data-en="Rent a Car">Sewa Kereta</a></li>
-        <li><a href="#calc"     data-bm="Jadi Host"    data-en="Become a Host">Jadi Host</a></li>
-        <li><a href="#how"      data-bm="Cara Kerja"   data-en="How It Works">Cara Kerja</a></li>
-        <li><a href="#faq"      data-bm="FAQ"          data-en="FAQ">FAQ</a></li>
-      </ul>
-      <div class="nav-right">
-        <div class="lang-toggle">
-          <button class="lang-btn active" id="btnBM" onclick="setLang('bm')">BM</button>
-          <button class="lang-btn"        id="btnEN" onclick="setLang('en')">EN</button>
-        </div>
-        <button class="nav-cta" data-bm="Muat Turun App" data-en="Download App" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Muat Turun App</button>
-        <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-grid"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-badge">
-      <div class="badge-pulse"></div>
-      <span data-bm="Kini beroperasi di seluruh Malaysia" data-en="Now operating across Malaysia">Kini beroperasi di seluruh Malaysia</span>
-    </div>
-    <h1>
-      <span data-bm="Sewa dengan yakin.<br>Pandu dengan <span class='accent'>tenang.</span>" data-en="Rent with confidence.<br>Drive with <span class='accent'>peace of mind.</span>">Sewa dengan yakin.<br>Pandu dengan <span class="accent">tenang.</span></span>
-    </h1>
-    <p class="hero-sub">
-      <span data-bm="Perlindungan dari kami. Perjalanan milik anda." data-en="Protection from us. The journey is yours.">Perlindungan dari kami. Perjalanan milik anda.</span>
-    </p>
-
-    <div class="search-widget">
-      <div class="search-row">
-        <div class="sf">
-          <label data-bm="Lokasi" data-en="Location">Lokasi</label>
-          <input type="text" placeholder="Kuala Lumpur, Penang..." id="searchLoc" />
-        </div>
-        <div class="sf">
-          <label data-bm="Jenis Kereta" data-en="Car Type">Jenis Kereta</label>
-          <select id="searchType">
-            <option data-bm="Semua Jenis" data-en="All Types">Semua Jenis</option>
-            <option data-bm="Sedan" data-en="Sedan">Sedan</option>
-            <option data-bm="SUV / 4WD" data-en="SUV / 4WD">SUV / 4WD</option>
-            <option data-bm="MPV (7 Tempat)" data-en="MPV (7-Seater)">MPV (7 Tempat)</option>
-            <option data-bm="Elektrik (EV)" data-en="Electric (EV)">Elektrik (EV)</option>
-          </select>
-        </div>
-        <button class="search-go" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})" data-bm="Cari →" data-en="Search →">Cari →</button>
-      </div>
-    </div>
-
-    <div class="location-pills">
-      <span data-bm="Popular:" data-en="Popular:">Popular:</span>
-      <button class="pill-btn" onclick="document.getElementById('searchLoc').value='Kuala Lumpur'">Kuala Lumpur</button>
-      <button class="pill-btn" onclick="document.getElementById('searchLoc').value='Pulau Pinang'">Pulau Pinang</button>
-      <button class="pill-btn" onclick="document.getElementById('searchLoc').value='Johor Bahru'">Johor Bahru</button>
-      <button class="pill-btn" onclick="document.getElementById('searchLoc').value='Kota Kinabalu'">Kota Kinabalu</button>
-    </div>
-
-    <div class="hero-stats">
-      <div class="hs"><div class="hs-num">55K+</div><div class="hs-lbl" data-bm="Kereta Aktif" data-en="Active Cars">Kereta Aktif</div></div>
-      <div class="hs-divider"></div>
-      <div class="hs"><div class="hs-num">220K+</div><div class="hs-lbl" data-bm="Pengguna Berdaftar" data-en="Registered Users">Pengguna Berdaftar</div></div>
-      <div class="hs-divider"></div>
-      <div class="hs"><div class="hs-num">RM4.1J+</div><div class="hs-lbl" data-bm="Dibayar kepada Host" data-en="Paid to Hosts">Dibayar kepada Host</div></div>
-      <div class="hs-divider"></div>
-      <div class="hs"><div class="hs-num">4.9 ★</div><div class="hs-lbl" data-bm="Rating Purata" data-en="Average Rating">Rating Purata</div></div>
-    </div>
-  </section>
-
-  <!-- BENEFITS -->
-  <section class="benefits">
-    <div class="container reveal">
-      <div class="section-eyebrow" data-bm="Kenapa DRIVEMATE" data-en="Why DRIVEMATE">Kenapa DRIVEMATE</div>
-      <div class="section-title" data-bm="Dibina untuk semua orang" data-en="Built for everyone">Dibina untuk semua orang</div>
-      <div class="section-sub" data-bm="Sama ada nak sewa atau nak siarkan kereta — prosesnya sama mudah." data-en="Whether you're renting or listing — the process is equally straightforward.">Sama ada nak sewa atau nak siarkan kereta — prosesnya sama mudah.</div>
-      <div class="benefits-grid">
-        <div class="benefit-card">
-          <div class="benefit-icon">🌿</div>
-          <div class="benefit-title" data-bm="Kurang kereta, lebih ruang" data-en="Fewer cars, more space">Kurang kereta, lebih ruang</div>
-          <div class="benefit-desc" data-bm="Satu kereta yang dikongsi boleh menggantikan sehingga 9 kenderaan peribadi. Bandar yang sesak bermula dari pilihan harian kita." data-en="One shared car can replace up to 9 private vehicles. Traffic congestion starts with our daily choices.">Satu kereta yang dikongsi boleh menggantikan sehingga 9 kenderaan peribadi. Bandar yang sesak bermula dari pilihan harian kita.</div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">🛡️</div>
-          <div class="benefit-title" data-bm="Perlindungan yang jelas" data-en="Coverage that's clear">Perlindungan yang jelas</div>
-          <div class="benefit-desc" data-bm="Setiap tempahan dilindungi DRIVEMATE Shield sehingga RM150,000. Tiada hidden clause, tiada fine print yang mengelirukan." data-en="Every booking is covered by DRIVEMATE Shield up to RM150,000. No hidden clauses, no confusing fine print.">Setiap tempahan dilindungi DRIVEMATE Shield sehingga RM150,000. Tiada hidden clause, tiada fine print yang mengelirukan.</div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">💰</div>
-          <div class="benefit-title" data-bm="Kereta anda, pendapatan anda" data-en="Your car, your income">Kereta anda, pendapatan anda</div>
-          <div class="benefit-desc" data-bm="Host kami jana antara RM1,200 hingga RM4,500 sebulan. Kereta yang duduk dalam parking tu boleh bantu bayar ansuran bulanan." data-en="Our hosts earn between RM1,200 and RM4,500 a month. That car sitting in your parking spot could help pay your monthly loan.">Host kami jana antara RM1,200 hingga RM4,500 sebulan. Kereta yang duduk dalam parking tu boleh bantu bayar ansuran bulanan.</div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">🔐</div>
-          <div class="benefit-title" data-bm="Orang nyata, bukan sekadar profil" data-en="Real people, not just profiles">Orang nyata, bukan sekadar profil</div>
-          <div class="benefit-desc" data-bm="Setiap pengguna disahkan melalui MyKad dan lesen memandu. Rating dua-hala selepas setiap tempahan menjaga kualiti komuniti." data-en="Every user is verified through MyKad and driving license. Two-way ratings after each booking keep the community quality in check.">Setiap pengguna disahkan melalui MyKad dan lesen memandu. Rating dua-hala selepas setiap tempahan menjaga kualiti komuniti.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="how-section" id="how">
-    <div class="container reveal">
-      <div class="section-eyebrow" data-bm="Cara Ia Berfungsi" data-en="How It Works">Cara Ia Berfungsi</div>
-      <div class="section-title" data-bm="Semudah 1-2-3-4" data-en="As Easy as 1-2-3-4">Semudah 1-2-3-4</div>
-      <div class="steps-tabs" role="tablist">
-        <button class="step-tab active" onclick="showStep(0)" data-bm="01 Cari" data-en="01 Search" role="tab">01 Cari</button>
-        <button class="step-tab" onclick="showStep(1)" data-bm="02 Tempah" data-en="02 Book" role="tab">02 Tempah</button>
-        <button class="step-tab" onclick="showStep(2)" data-bm="03 Ambil" data-en="03 Pickup" role="tab">03 Ambil</button>
-        <button class="step-tab" onclick="showStep(3)" data-bm="04 Pulang" data-en="04 Return" role="tab">04 Pulang</button>
-      </div>
-      <div id="stepPanels">
-        <div class="step-panel active" id="sp0">
-          <div class="step-visual"><div class="step-visual-grid"></div><div class="step-num-bg">01</div><div class="step-icon">🔍</div></div>
-          <div>
-            <div class="step-tag" data-bm="Langkah 1 daripada 4" data-en="Step 1 of 4">Langkah 1 daripada 4</div>
-            <div class="step-title" data-bm="Cari Kereta Berdekatan Anda" data-en="Find Cars Near You">Cari Kereta Berdekatan Anda</div>
-            <div class="step-desc" data-bm="Masukkan lokasi, tarikh, dan jenis kereta. Sistem kami akan paparkan semua kereta tersedia dalam kawasan anda dengan harga, rating, dan gambar sebenar." data-en="Enter your location, dates, and car type. Our system will show all available cars in your area with real prices, ratings, and photos.">Masukkan lokasi, tarikh, dan jenis kereta. Sistem kami akan paparkan semua kereta tersedia dalam kawasan anda dengan harga, rating, dan gambar sebenar.</div>
-            <div class="step-features">
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Tapis mengikut harga, jenis, dan rating" data-en="Filter by price, type, and rating">Tapis mengikut harga, jenis, dan rating</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Lihat lokasi tepat melalui peta interaktif" data-en="View exact location on interactive map">Lihat lokasi tepat melalui peta interaktif</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Profil host lengkap dengan ulasan sahih" data-en="Complete host profiles with verified reviews">Profil host lengkap dengan ulasan sahih</span></div>
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-blue-600">EZ <span class="text-gray-800">Pandu</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition">Cari Kereta</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition">Jadi Host</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition">Bantuan</a>
+                    <a href="#" class="bg-blue-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-blue-700 transition">Log Masuk</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600"><i class="fas fa-bars text-2xl"></i></button>
+                </div>
             </div>
-          </div>
         </div>
-        <div class="step-panel" id="sp1">
-          <div class="step-visual"><div class="step-visual-grid"></div><div class="step-num-bg">02</div><div class="step-icon">📱</div></div>
-          <div>
-            <div class="step-tag" data-bm="Langkah 2 daripada 4" data-en="Step 2 of 4">Langkah 2 daripada 4</div>
-            <div class="step-title" data-bm="Tempah &amp; Bayar Selamat" data-en="Book &amp; Pay Securely">Tempah &amp; Bayar Selamat</div>
-            <div class="step-desc" data-bm="Pilih tempoh sewa dan bayar selamat dalam app. Insurans DRIVEMATE Shield dimasukkan automatik — tanpa kos tambahan." data-en="Choose your rental period and pay securely in the app. DRIVEMATE Shield insurance is automatically included — no extra cost.">Pilih tempoh sewa dan bayar selamat dalam app. Insurans DRIVEMATE Shield dimasukkan automatik — tanpa kos tambahan.</div>
-            <div class="step-features">
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Bayar via TnG, GrabPay, Visa, Mastercard" data-en="Pay via TnG, GrabPay, Visa, Mastercard">Bayar via TnG, GrabPay, Visa, Mastercard</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Insurans komprehensif termasuk dalam harga" data-en="Comprehensive insurance included in price">Insurans komprehensif termasuk dalam harga</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Pembatalan percuma 24 jam sebelum tarikh" data-en="Free cancellation up to 24 hours before">Pembatalan percuma 24 jam sebelum tarikh</span></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-blue-600 py-20 px-4 text-center text-white">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Sewa Kereta Kini Lebih <span class="text-yellow-400">Mudah!</span></h1>
+            <p class="text-lg mb-10 opacity-90">Akses ribuan kereta pilihan di seluruh Malaysia dengan harga berpatutan. Cepat, selamat, dan telus.</p>
+
+            <!-- Search Box -->
+            <div class="bg-white p-4 rounded-xl shadow-2xl flex flex-col md:flex-row gap-4 text-gray-800">
+                <div class="flex-1">
+                    <label class="block text-left text-xs font-bold text-gray-500 uppercase mb-1 ml-2">Lokasi</label>
+                    <div class="relative">
+                        <i class="fas fa-map-marker-alt absolute left-3 top-3 text-gray-400"></i>
+                        <input type="text" placeholder="Di mana anda berada?" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-left text-xs font-bold text-gray-500 uppercase mb-1 ml-2">Tarikh</label>
+                    <div class="relative">
+                        <i class="fas fa-calendar-alt absolute left-3 top-3 text-gray-400"></i>
+                        <input type="date" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="flex items-end">
+                    <button class="w-full md:w-auto bg-yellow-400 text-blue-900 px-8 py-3 rounded-lg font-bold hover:bg-yellow-300 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-search"></i> Cari Sekarang
+                    </button>
+                </div>
             </div>
-          </div>
         </div>
-        <div class="step-panel" id="sp2">
-          <div class="step-visual"><div class="step-visual-grid"></div><div class="step-num-bg">03</div><div class="step-icon">🗝️</div></div>
-          <div>
-            <div class="step-tag" data-bm="Langkah 3 daripada 4" data-en="Step 3 of 4">Langkah 3 daripada 4</div>
-            <div class="step-title" data-bm="Ambil &amp; Terus Pandu" data-en="Pickup &amp; Drive">Ambil &amp; Terus Pandu</div>
-            <div class="step-desc" data-bm="Jumpa host di lokasi atau guna keyless unlock terus dari app. Semak keadaan kereta melalui foto dalam app sebelum berlepas." data-en="Meet the host at location or use keyless unlock directly from the app. Check car condition via in-app photos before you go.">Jumpa host di lokasi atau guna keyless unlock terus dari app. Semak keadaan kereta melalui foto dalam app sebelum berlepas.</div>
-            <div class="step-features">
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Unlock digital — tiada perlu kunci fizikal" data-en="Digital unlock — no physical key needed">Unlock digital — tiada perlu kunci fizikal</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Dokumentasi keadaan kereta in-app" data-en="In-app car condition documentation">Dokumentasi keadaan kereta in-app</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Support 24/7 semasa dalam perjalanan" data-en="24/7 support during your trip">Support 24/7 semasa dalam perjalanan</span></div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800">Kereta Popular</h2>
+                <p class="text-gray-500">Pilihan terbaik untuk perjalanan anda</p>
             </div>
-          </div>
+            <a href="#" class="text-blue-600 font-semibold hover:underline">Lihat Semua <i class="fas fa-arrow-right ml-1"></i></a>
         </div>
-        <div class="step-panel" id="sp3">
-          <div class="step-visual"><div class="step-visual-grid"></div><div class="step-num-bg">04</div><div class="step-icon">⭐</div></div>
-          <div>
-            <div class="step-tag" data-bm="Langkah 4 daripada 4" data-en="Step 4 of 4">Langkah 4 daripada 4</div>
-            <div class="step-title" data-bm="Pulang &amp; Nilaikan" data-en="Return &amp; Rate">Pulang &amp; Nilaikan</div>
-            <div class="step-desc" data-bm="Pulangkan kereta mengikut masa yang ditetapkan dan beri rating. Deposit dikembalikan automatik dalam masa 24 jam." data-en="Return the car on time and leave a rating. Your deposit is automatically refunded within 24 hours.">Pulangkan kereta mengikut masa yang ditetapkan dan beri rating. Deposit dikembalikan automatik dalam masa 24 jam.</div>
-            <div class="step-features">
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="GPS tracking memastikan pulang tepat masa" data-en="GPS tracking ensures on-time returns">GPS tracking memastikan pulang tepat masa</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Sistem rating dua-hala — penyewa dan host" data-en="Two-way rating — renter and host">Sistem rating dua-hala — penyewa dan host</span></div>
-              <div class="step-feat"><div class="feat-dot"></div><span data-bm="Deposit dikembalikan automatik dalam 24 jam" data-en="Deposit automatically refunded in 24 hours">Deposit dikembalikan automatik dalam 24 jam</span></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Car Card 1 -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow group">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1549317671-b77675557d27?auto=format&fit=crop&w=500&q=80" alt="Perodua Myvi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3 right-3 bg-white px-3 py-1 rounded-full text-xs font-bold text-blue-600 shadow-sm">Ekonomi</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Perodua Myvi</h3>
+                        <div class="flex items-center text-yellow-500 font-bold">
+                            <i class="fas fa-star mr-1"></i> 4.8
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2"></i> Kuala Lumpur, MY</p>
+                    <div class="flex justify-between items-center pt-4 border-t">
+                        <div>
+                            <span class="text-2xl font-bold text-blue-600">RM 120</span>
+                            <span class="text-gray-400 text-sm">/hari</span>
+                        </div>
+                        <button class="bg-gray-100 text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">Sewa</button>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- CARS -->
-  <section class="cars-section" id="cars">
-    <div class="container reveal">
-      <div class="section-eyebrow" data-bm="Terokai Kereta" data-en="Explore Cars">Terokai Kereta</div>
-      <div class="section-title" data-bm="Pilih Kereta Sempurna Anda" data-en="Find Your Perfect Ride">Pilih Kereta Sempurna Anda</div>
-      <div class="filter-row">
-        <button class="filter-btn active" onclick="filterCars(this,'all')" data-bm="Semua" data-en="All">Semua</button>
-        <button class="filter-btn" onclick="filterCars(this,'ekonomi')" data-bm="Ekonomi" data-en="Economy">Ekonomi</button>
-        <button class="filter-btn" onclick="filterCars(this,'suv')" data-bm="SUV" data-en="SUV">SUV</button>
-        <button class="filter-btn" onclick="filterCars(this,'mpv')" data-bm="MPV" data-en="MPV">MPV</button>
-        <button class="filter-btn" onclick="filterCars(this,'ev')" data-bm="Elektrik" data-en="Electric">Elektrik</button>
-        <button class="filter-btn" onclick="filterCars(this,'mewah')" data-bm="Mewah" data-en="Luxury">Mewah</button>
-      </div>
-      <div class="cars-grid" id="carsGrid">
-        <div class="car-card" data-cat="ekonomi">
-          <div class="car-thumb car-thumb-eco"><div class="avail-badge" data-bm="Tersedia" data-en="Available">Tersedia</div>🚗</div>
-          <div class="car-body"><div class="car-name">Perodua Myvi 1.5L</div><div class="car-location">📍 Chow Kit, KL</div><div class="car-row"><div class="car-price">RM 75<span>/hari</span></div><div class="car-rating">★ 4.9 (143)</div></div><div class="car-tags"><span class="car-tag">Auto</span><span class="car-tag" data-bm="5 Tempat" data-en="5 Seats">5 Tempat</span><span class="car-tag" data-bm="Minyak Penuh" data-en="Full Tank">Minyak Penuh</span></div></div>
-        </div>
-        <div class="car-card" data-cat="suv">
-          <div class="car-thumb car-thumb-suv"><div class="avail-badge" data-bm="Tersedia" data-en="Available">Tersedia</div>🚙</div>
-          <div class="car-body"><div class="car-name">Honda CR-V 2023</div><div class="car-location">📍 Mont Kiara, KL</div><div class="car-row"><div class="car-price">RM 175<span>/hari</span></div><div class="car-rating">★ 4.8 (87)</div></div><div class="car-tags"><span class="car-tag">Auto</span><span class="car-tag" data-bm="5 Tempat" data-en="5 Seats">5 Tempat</span><span class="car-tag">AWD</span></div></div>
-        </div>
-        <div class="car-card" data-cat="mpv">
-          <div class="car-thumb car-thumb-mpv"><div class="avail-badge" data-bm="Tersedia" data-en="Available">Tersedia</div>🚐</div>
-          <div class="car-body"><div class="car-name">Toyota Innova 2.0G</div><div class="car-location">📍 Sri Petaling, KL</div><div class="car-row"><div class="car-price">RM 195<span>/hari</span></div><div class="car-rating">★ 4.7 (62)</div></div><div class="car-tags"><span class="car-tag">Auto</span><span class="car-tag" data-bm="7 Tempat" data-en="7 Seats">7 Tempat</span><span class="car-tag">Road Trip</span></div></div>
-        </div>
-        <div class="car-card" data-cat="ev">
-          <div class="car-thumb car-thumb-ev"><div class="avail-badge" data-bm="Tersedia" data-en="Available">Tersedia</div>⚡</div>
-          <div class="car-body"><div class="car-name">Tesla Model 3</div><div class="car-location">📍 KLCC, KL</div><div class="car-row"><div class="car-price">RM 320<span>/hari</span></div><div class="car-rating">★ 5.0 (34)</div></div><div class="car-tags"><span class="car-tag" data-bm="Elektrik" data-en="Electric">Elektrik</span><span class="car-tag">Autopilot</span><span class="car-tag">500km</span></div></div>
-        </div>
-        <div class="car-card" data-cat="mewah">
-          <div class="car-thumb car-thumb-lux"><div class="avail-badge" data-bm="Tersedia" data-en="Available">Tersedia</div>🏎️</div>
-          <div class="car-body"><div class="car-name">BMW 5 Series 530i</div><div class="car-location">📍 Bangsar, KL</div><div class="car-row"><div class="car-price">RM 480<span>/hari</span></div><div class="car-rating">★ 4.9 (28)</div></div><div class="car-tags"><span class="car-tag" data-bm="Mewah" data-en="Luxury">Mewah</span><span class="car-tag">Sunroof</span><span class="car-tag">Leather</span></div></div>
-        </div>
-        <div class="car-card" data-cat="ekonomi">
-          <div class="car-thumb car-thumb-eco" style="background:#EAF3DE;"><div class="avail-badge" data-bm="Tersedia" data-en="Available">Tersedia</div>🚗</div>
-          <div class="car-body"><div class="car-name">Proton Saga 1.3</div><div class="car-location">📍 Wangsa Maju, KL</div><div class="car-row"><div class="car-price">RM 55<span>/hari</span></div><div class="car-rating">★ 4.6 (201)</div></div><div class="car-tags"><span class="car-tag">Auto</span><span class="car-tag" data-bm="Jimat Minyak" data-en="Fuel Efficient">Jimat Minyak</span><span class="car-tag" data-bm="Baru" data-en="New">Baru</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <!-- Car Card 2 -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow group">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80" alt="Honda City" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3 right-3 bg-white px-3 py-1 rounded-full text-xs font-bold text-blue-600 shadow-sm">Selesa</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Honda City</h3>
+                        <div class="flex items-center text-yellow-500 font-bold">
+                            <i class="fas fa-star mr-1"></i> 4.9
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2"></i> Petaling Jaya, MY</p>
+                    <div class="flex justify-between items-center pt-4 border-t">
+                        <div>
+                            <span class="text-2xl font-bold text-blue-600">RM 180</span>
+                            <span class="text-gray-400 text-sm">/hari</span>
+                        </div>
+                        <button class="bg-gray-100 text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">Sewa</button>
+                    </div>
+                </div>
+            </div>
 
-  <!-- CALCULATOR -->
-  <div class="calc-section reveal" id="calc">
-    <div class="section-eyebrow" style="color:var(--gold)" data-bm="Untuk Host" data-en="For Hosts">Untuk Host</div>
-    <div class="section-title" style="color:#fff;font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-1px;line-height:1.2;margin:0" data-bm="Kira Pendapatan Potensial Anda" data-en="Calculate Your Potential Earnings">Kira Pendapatan Potensial Anda</div>
-    <div class="section-sub" style="color:rgba(255,255,255,0.42);margin-top:0.5rem" data-bm="Gerakkan slider untuk lihat berapa yang boleh anda jana setiap bulan." data-en="Move the sliders to see how much you can earn every month.">Gerakkan slider untuk lihat berapa yang boleh anda jana setiap bulan.</div>
-    <div class="calc-grid">
-      <div>
-        <span class="calc-label" data-bm="Harga sewa harian (RM)" data-en="Daily rental price (RM)">Harga sewa harian (RM)</span>
-        <div class="range-row">
-          <input type="range" id="rPrice" min="60" max="500" value="120" step="5" oninput="calcIncome()" />
-          <span class="range-val" id="rvPrice">RM 120</span>
+            <!-- Car Card 3 -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow group">
+                <div class="relative h-48 bg-gray-200">
+                    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=500&q=80" alt="Proton X70" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3 right-3 bg-white px-3 py-1 rounded-full text-xs font-bold text-blue-600 shadow-sm">Premium</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Proton X70</h3>
+                        <div class="flex items-center text-yellow-500 font-bold">
+                            <i class="fas fa-star mr-1"></i> 4.7
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2"></i> Shah Alam, MY</p>
+                    <div class="flex justify-between items-center pt-4 border-t">
+                        <div>
+                            <span class="text-2xl font-bold text-blue-600">RM 250</span>
+                            <span class="text-gray-400 text-sm">/hari</span>
+                        </div>
+                        <button class="bg-gray-100 text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">Sewa</button>
+                    </div>
+                </div>
+            </div>
         </div>
-        <span class="calc-label" data-bm="Bilangan hari disewa sebulan" data-en="Days rented per month">Bilangan hari disewa sebulan</span>
-        <div class="range-row">
-          <input type="range" id="rDays" min="5" max="30" value="18" step="1" oninput="calcIncome()" />
-          <span class="range-val" id="rvDays">18 hari</span>
+    </section>
+
+    <!-- How it works -->
+    <section class="bg-gray-100 py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800">Bagaimana EZ Pandu Berfungsi?</h2>
+                <p class="text-gray-500">Tiga langkah mudah untuk mula memandu</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div>
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                    <h3 class="text-xl font-bold mb-2">Cari & Pilih</h3>
+                    <p class="text-gray-600">Pilih kereta impian anda berdasarkan lokasi, bajet, dan keperluan.</p>
+                </div>
+                <div>
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                    <h3 class="text-xl font-bold mb-2">Sahkan Identiti</h3>
+                    <p class="text-gray-600">Muat naik dokumen pengenalan diri anda untuk keselamatan bersama.</p>
+                </div>
+                <div>
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                    <h3 class="text-xl font-bold mb-2">Pandu & Nikmati</h3>
+                    <p class="text-gray-600">Ambil kunci dan mulakan perjalanan anda dengan tenang!</p>
+                </div>
+            </div>
         </div>
-        <span class="calc-label" data-bm="Bilangan kereta anda" data-en="Number of your cars">Bilangan kereta anda</span>
-        <div class="range-row">
-          <input type="range" id="rCars" min="1" max="5" value="1" step="1" oninput="calcIncome()" />
-          <span class="range-val" id="rvCars">1 kereta</span>
+    </section>
+
+    <!-- CTA Host -->
+    <section class="py-16 px-4">
+        <div class="max-w-5xl mx-auto bg-blue-900 rounded-3xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
+            <div class="relative z-10 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ada Kereta Terbiar?</h2>
+                <p class="text-lg opacity-80 mb-6">Jadikan kereta anda sumber pendapatan tambahan dengan menjadi Host EZ Pandu.</p>
+                <button class="bg-white text-blue-900 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">Daftar Sebagai Host</button>
+            </div>
+            <div class="relative z-10 hidden lg:block">
+                <i class="fas fa-car-side text-9xl text-blue-800 opacity-50"></i>
+            </div>
         </div>
-        <span class="calc-label" data-bm="Kategori kereta" data-en="Car category">Kategori kereta</span>
-        <select class="calc-select" id="rType" onchange="calcIncome()">
-          <option value="1.0"  data-bm="Ekonomi (Myvi, Saga, Axia)"     data-en="Economy (Myvi, Saga, Axia)">Ekonomi (Myvi, Saga, Axia)</option>
-          <option value="1.3"  data-bm="Sedan / Hatchback"               data-en="Sedan / Hatchback">Sedan / Hatchback</option>
-          <option value="1.6"  data-bm="SUV / 4WD"                       data-en="SUV / 4WD" selected>SUV / 4WD</option>
-          <option value="1.9"  data-bm="MPV (7 Tempat)"                  data-en="MPV (7-Seater)">MPV (7 Tempat)</option>
-          <option value="2.5"  data-bm="Mewah / Premium"                 data-en="Luxury / Premium">Mewah / Premium</option>
-        </select>
-      </div>
-      <div class="calc-results">
-        <div class="cr-label" data-bm="Pendapatan Bulanan Dianggarkan" data-en="Estimated Monthly Earnings">Pendapatan Bulanan Dianggarkan</div>
-        <div class="cr-big" id="crMain">RM 0</div>
-        <div class="cr-unit" data-bm="/bulan" data-en="/month">/bulan</div>
-        <div class="cr-rows">
-          <div class="cr-row"><span class="cr-row-k" data-bm="Pendapatan kasar" data-en="Gross earnings">Pendapatan kasar</span><span class="cr-row-v" id="crGross">RM 0</span></div>
-          <div class="cr-row"><span class="cr-row-k" data-bm="Yuran platform (15%)" data-en="Platform fee (15%)">Yuran platform (15%)</span><span class="cr-row-v" style="color:#F09595" id="crFee">-RM 0</span></div>
-          <div class="cr-row"><span class="cr-row-k" data-bm="Pendapatan bersih" data-en="Net earnings">Pendapatan bersih</span><span class="cr-row-v" style="color:var(--gold)" id="crNet">RM 0</span></div>
-          <div class="cr-row"><span class="cr-row-k" data-bm="Unjuran tahunan" data-en="Annual projection">Unjuran tahunan</span><span class="cr-row-v" style="color:var(--gold2)" id="crAnnual">RM 0</span></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-1">
+                <span class="text-2xl font-bold text-blue-600">EZ <span class="text-gray-800">Pandu</span></span>
+                <p class="text-gray-500 mt-4 text-sm">Platform car-sharing terkemuka di Malaysia yang menghubungkan pemilik kereta dengan penyewa dengan selamat.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Penerokaan</h4>
+                <ul class="text-gray-500 text-sm space-y-2">
+                    <li><a href="#" class="hover:text-blue-600">Cari Kereta</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Harga Sewaan</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Lokasi Kami</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Syarikat</h4>
+                <ul class="text-gray-500 text-sm space-y-2">
+                    <li><a href="#" class="hover:text-blue-600">Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Kerjaya</a></li>
+                    <li><a href="#" class="hover:text-blue-600">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Hubungi Kami</h4>
+                <div class="flex space-x-4 text-gray-400">
+                    <a href="#" class="hover:text-blue-600"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-blue-600"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-blue-600"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
         </div>
-        <div class="cr-note" data-bm="* Anggaran sahaja. Pendapatan sebenar bergantung pada permintaan, lokasi, dan musim." data-en="* Estimates only. Actual earnings depend on demand, location, and season.">* Anggaran sahaja. Pendapatan sebenar bergantung pada permintaan, lokasi, dan musim.</div>
-        <button class="cr-btn" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})" data-bm="Daftar Sebagai Host →" data-en="Register as Host →">Daftar Sebagai Host →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAP -->
-  <section class="map-section">
-    <div class="container reveal">
-      <div class="section-eyebrow" data-bm="Liputan Kami" data-en="Our Coverage">Liputan Kami</div>
-      <div class="section-title" data-bm="Hadir di Seluruh Malaysia" data-en="Present Across Malaysia">Hadir di Seluruh Malaysia</div>
-      <div class="section-sub" data-bm="Klik pada bandar untuk lihat ketersediaan kereta di kawasan tersebut." data-en="Click on a city to see car availability in that area.">Klik pada bandar untuk lihat ketersediaan kereta di kawasan tersebut.</div>
-      <div class="map-wrap">
-        <div class="map-legend">
-          <div class="legend-row"><div class="ldot" style="background:var(--gold)"></div><span data-bm="Liputan penuh" data-en="Full coverage">Liputan penuh</span></div>
-          <div class="legend-row"><div class="ldot" style="background:#5DCAA5"></div><span data-bm="Liputan terhad" data-en="Limited coverage">Liputan terhad</span></div>
-          <div class="legend-row"><div class="ldot" style="background:#888780"></div><span data-bm="Akan datang" data-en="Coming soon">Akan datang</span></div>
+        <div class="max-w-7xl mx-auto text-center mt-12 pt-8 border-t text-gray-400 text-xs">
+            &copy; 2026 EZ Pandu. Hak Cipta Terpelihara.
         </div>
-        <div class="map-stat-box">
-          <div class="msb-num">13</div><div class="msb-lbl" data-bm="Negeri" data-en="States">Negeri</div>
-          <div class="msb-num" style="margin-top:8px">50+</div><div class="msb-lbl" data-bm="Kawasan" data-en="Areas">Kawasan</div>
-        </div>
-        <div id="mapCityInfo" class="map-city-info">
-          <div class="mci-name" id="mciName">Kuala Lumpur</div>
-          <div class="mci-stats" id="mciStats" data-bm="Klik bandar di peta" data-en="Click a city on the map">Klik bandar di peta</div>
-          <button class="mci-btn" id="mciBtn" data-bm="Lihat Kereta →" data-en="View Cars →" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})">Lihat Kereta →</button>
-        </div>
-        <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:420px;display:block">
-          <rect width="800" height="420" fill="#0D1B2A"/>
-          <!-- Grid lines -->
-          <line x1="0" y1="105" x2="800" y2="105" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
-          <line x1="0" y1="210" x2="800" y2="210" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
-          <line x1="0" y1="315" x2="800" y2="315" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
-          <line x1="200" y1="0" x2="200" y2="420" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
-          <line x1="400" y1="0" x2="400" y2="420" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
-          <line x1="600" y1="0" x2="600" y2="420" stroke="rgba(201,168,76,0.04)" stroke-width="1"/>
-          <!-- Peninsular Malaysia outline -->
-          <path d="M175,55 L220,50 L265,55 L305,65 L345,63 L375,72 L400,90 L412,112 L418,138 L415,162 L406,185 L394,208 L382,230 L368,248 L352,262 L335,272 L318,280 L300,284 L282,280 L265,270 L250,257 L241,242 L246,226 L240,210 L228,196 L216,182 L204,166 L192,150 L183,132 L178,112 L175,88 Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.22)" stroke-width="1.2"/>
-          <!-- Sabah -->
-          <path d="M490,72 L578,66 L650,78 L702,95 L732,118 L742,145 L732,168 L710,183 L680,193 L648,197 L612,194 L578,186 L546,175 L520,160 L504,143 L493,122 L492,98 Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.22)" stroke-width="1.2"/>
-          <!-- Sarawak -->
-          <path d="M480,210 L550,200 L620,195 L680,200 L725,215 L738,238 L726,260 L700,272 L668,275 L635,268 L606,254 L585,238 L576,218 Z" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.16)" stroke-width="1.2"/>
-          <!-- Labuan dot -->
-          <circle cx="546" cy="175" r="5" fill="rgba(201,168,76,0.3)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+    </footer>
 
-          <!-- PENINSULAR CITIES -->
-          <!-- Kuala Lumpur - full -->
-          <g class="city-pin" onclick="showCity('Kuala Lumpur','55,230 kereta tersedia','55,230 cars available','var(--gold)')">
-            <circle cx="286" cy="152" r="16" fill="rgba(201,168,76,0.12)" stroke="none"/>
-            <circle cx="286" cy="152" r="10" class="outer" fill="rgba(201,168,76,0.2)" stroke="var(--gold)" stroke-width="1.8"/>
-            <circle cx="286" cy="152" r="5" fill="var(--gold)"/>
-            <text x="300" y="148" fill="rgba(255,255,255,0.75)" font-size="11" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Kuala Lumpur</text>
-            <text x="300" y="160" fill="rgba(255,255,255,0.38)" font-size="9" font-family="Plus Jakarta Sans,sans-serif">55,230 kereta</text>
-          </g>
-          <!-- Penang - full -->
-          <g class="city-pin" onclick="showCity('Pulau Pinang','12,840 kereta tersedia','12,840 cars available','var(--gold)')">
-            <circle cx="224" cy="104" r="12" fill="rgba(201,168,76,0.12)" stroke="none"/>
-            <circle cx="224" cy="104" r="8" class="outer" fill="rgba(201,168,76,0.15)" stroke="var(--gold)" stroke-width="1.8"/>
-            <circle cx="224" cy="104" r="4" fill="var(--gold)"/>
-            <text x="236" y="101" fill="rgba(255,255,255,0.72)" font-size="10" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Pulau Pinang</text>
-            <text x="236" y="112" fill="rgba(255,255,255,0.35)" font-size="8.5" font-family="Plus Jakarta Sans,sans-serif">12,840 kereta</text>
-          </g>
-          <!-- JB - full -->
-          <g class="city-pin" onclick="showCity('Johor Bahru','18,500 kereta tersedia','18,500 cars available','var(--gold)')">
-            <circle cx="304" cy="268" r="12" fill="rgba(201,168,76,0.12)" stroke="none"/>
-            <circle cx="304" cy="268" r="8" class="outer" fill="rgba(201,168,76,0.15)" stroke="var(--gold)" stroke-width="1.8"/>
-            <circle cx="304" cy="268" r="4" fill="var(--gold)"/>
-            <text x="316" y="265" fill="rgba(255,255,255,0.72)" font-size="10" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Johor Bahru</text>
-            <text x="316" y="276" fill="rgba(255,255,255,0.35)" font-size="8.5" font-family="Plus Jakarta Sans,sans-serif">18,500 kereta</text>
-          </g>
-          <!-- Ipoh - limited -->
-          <g class="city-pin" onclick="showCity('Ipoh','6,200 kereta tersedia','6,200 cars available','#5DCAA5')">
-            <circle cx="252" cy="128" r="8" class="outer" fill="rgba(93,202,165,0.12)" stroke="#5DCAA5" stroke-width="1.8"/>
-            <circle cx="252" cy="128" r="3.5" fill="#5DCAA5"/>
-            <text x="263" y="131" fill="rgba(255,255,255,0.58)" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif">Ipoh</text>
-          </g>
-          <!-- Melaka - limited -->
-          <g class="city-pin" onclick="showCity('Melaka','4,800 kereta tersedia','4,800 cars available','#5DCAA5')">
-            <circle cx="272" cy="224" r="8" class="outer" fill="rgba(93,202,165,0.12)" stroke="#5DCAA5" stroke-width="1.8"/>
-            <circle cx="272" cy="224" r="3.5" fill="#5DCAA5"/>
-            <text x="283" y="228" fill="rgba(255,255,255,0.55)" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif">Melaka</text>
-          </g>
-          <!-- KB - coming soon -->
-          <g class="city-pin" onclick="showCity('Kota Bharu','Akan Datang','Coming Soon','#888780')">
-            <circle cx="328" cy="98" r="7" class="outer" fill="rgba(136,135,128,0.1)" stroke="#888780" stroke-width="1.5" stroke-dasharray="3,2.5"/>
-            <circle cx="328" cy="98" r="3" fill="#888780"/>
-            <text x="338" y="101" fill="rgba(255,255,255,0.35)" font-size="9" font-family="Plus Jakarta Sans,sans-serif">Kota Bharu</text>
-          </g>
-          <!-- KT - coming soon -->
-          <g class="city-pin" onclick="showCity('Kuala Terengganu','Akan Datang','Coming Soon','#888780')">
-            <circle cx="358" cy="118" r="7" class="outer" fill="rgba(136,135,128,0.1)" stroke="#888780" stroke-width="1.5" stroke-dasharray="3,2.5"/>
-            <circle cx="358" cy="118" r="3" fill="#888780"/>
-          </g>
-
-          <!-- EAST MALAYSIA CITIES -->
-          <!-- Kota Kinabalu - full -->
-          <g class="city-pin" onclick="showCity('Kota Kinabalu','8,100 kereta tersedia','8,100 cars available','var(--gold)')">
-            <circle cx="524" cy="120" r="12" fill="rgba(201,168,76,0.12)" stroke="none"/>
-            <circle cx="524" cy="120" r="8" class="outer" fill="rgba(201,168,76,0.15)" stroke="var(--gold)" stroke-width="1.8"/>
-            <circle cx="524" cy="120" r="4" fill="var(--gold)"/>
-            <text x="536" y="116" fill="rgba(255,255,255,0.72)" font-size="10" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">Kota Kinabalu</text>
-            <text x="536" y="127" fill="rgba(255,255,255,0.35)" font-size="8.5" font-family="Plus Jakarta Sans,sans-serif">8,100 kereta</text>
-          </g>
-          <!-- Kuching - limited -->
-          <g class="city-pin" onclick="showCity('Kuching','5,300 kereta tersedia','5,300 cars available','#5DCAA5')">
-            <circle cx="586" cy="234" r="8" class="outer" fill="rgba(93,202,165,0.12)" stroke="#5DCAA5" stroke-width="1.8"/>
-            <circle cx="586" cy="234" r="3.5" fill="#5DCAA5"/>
-            <text x="597" y="237" fill="rgba(255,255,255,0.55)" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif">Kuching</text>
-          </g>
-          <!-- Sandakan - coming soon -->
-          <g class="city-pin" onclick="showCity('Sandakan','Akan Datang','Coming Soon','#888780')">
-            <circle cx="672" cy="135" r="7" class="outer" fill="rgba(136,135,128,0.1)" stroke="#888780" stroke-width="1.5" stroke-dasharray="3,2.5"/>
-            <circle cx="672" cy="135" r="3" fill="#888780"/>
-            <text x="682" y="138" fill="rgba(255,255,255,0.32)" font-size="8.5" font-family="Plus Jakarta Sans,sans-serif">Sandakan</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- DUAL CTA -->
-  <div class="dual-cta reveal">
-    <div class="dcta dcta-guest">
-      <div class="dcta-icon">🚗</div>
-      <div class="dcta-title" data-bm="Saya Penyewa" data-en="I'm a Renter">Saya Penyewa</div>
-      <div class="dcta-desc" data-bm="Cari kereta impian anda dari ribuan pilihan di seluruh Malaysia." data-en="Find your perfect car from thousands of options across Malaysia.">Cari kereta impian anda dari ribuan pilihan di seluruh Malaysia.</div>
-      <button class="dcta-btn" onclick="document.getElementById('cars').scrollIntoView({behavior:'smooth'})" data-bm="Cari Kereta →" data-en="Find a Car →">Cari Kereta →</button>
-    </div>
-    <div class="dcta dcta-host">
-      <div class="dcta-icon">🏠</div>
-      <div class="dcta-title" data-bm="Saya Host" data-en="I'm a Host">Saya Host</div>
-      <div class="dcta-desc" data-bm="Daftarkan kereta anda dan mula jana pendapatan dari hari ini." data-en="Register your car and start earning income from today.">Daftarkan kereta anda dan mula jana pendapatan dari hari ini.</div>
-      <button class="dcta-btn" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})" data-bm="Kira Pendapatan →" data-en="Calculate Earnings →">Kira Pendapatan →</button>
-    </div>
-  </div>
-
-  <!-- TESTIMONIALS -->
-  <section class="testi-section">
-    <div class="container reveal">
-      <div class="section-eyebrow" data-bm="Kata Komuniti" data-en="Community Reviews">Kata Komuniti</div>
-      <div class="section-title" data-bm="Dipercayai Ratusan Ribu Rakyat Malaysia" data-en="Trusted by Hundreds of Thousands of Malaysians">Dipercayai Ratusan Ribu Rakyat Malaysia</div>
-      <div class="testi-grid">
-        <div class="testi-card"><div class="tc-stars">★★★★★</div><div class="tc-quote" data-bm='"Sangat mudah! Booked kereta dalam masa 5 minit. Host friendly dan kereta dalam keadaan tip-top. Harga pun murah berbanding kereta sewa biasa."' data-en='"Super easy! Booked a car in 5 minutes. Host was friendly and the car was in tip-top condition. Way cheaper than regular car rentals."'>"Sangat mudah! Booked kereta dalam masa 5 minit. Host friendly dan kereta dalam keadaan tip-top. Harga pun murah berbanding kereta sewa biasa."</div><div class="tc-author"><div class="tc-av" style="background:#253D57">AS</div><div><div class="tc-name">Amirul Syazwan</div><div class="tc-role" data-bm="Penyewa · Kuala Lumpur" data-en="Renter · Kuala Lumpur">Penyewa · Kuala Lumpur</div></div></div></div>
-        <div class="testi-card"><div class="tc-stars">★★★★★</div><div class="tc-quote" data-bm='"Saya host 2 kereta dan dah jana lebih RM6,800 dalam masa 4 bulan. Support team cepat respond. Sangat recommend kepada semua pemilik kereta!"' data-en='"I host 2 cars and have earned over RM6,800 in 4 months. Support team responds quickly. Highly recommend to all car owners!"'>"Saya host 2 kereta dan dah jana lebih RM6,800 dalam masa 4 bulan. Support team cepat respond. Sangat recommend kepada semua pemilik kereta!"</div><div class="tc-author"><div class="tc-av" style="background:#7A5500">NH</div><div><div class="tc-name">Nurul Hana</div><div class="tc-role" data-bm="Host · Petaling Jaya" data-en="Host · Petaling Jaya">Host · Petaling Jaya</div></div></div></div>
-        <div class="testi-card"><div class="tc-stars">★★★★★</div><div class="tc-quote" data-bm='"Sewa Tesla untuk first time EV experience. Kereta bersih, bateri penuh, dan host sediakan panduan lengkap. Akan sewa lagi minggu depan!"' data-en='"Rented a Tesla for my first EV experience. Clean car, full battery, and host provided a complete guide. Renting again next week!"'>"Sewa Tesla untuk first time EV experience. Kereta bersih, bateri penuh, dan host sediakan panduan lengkap. Akan sewa lagi minggu depan!"</div><div class="tc-author"><div class="tc-av" style="background:#185FA5">ZR</div><div><div class="tc-name">Zulfikri Ramli</div><div class="tc-role" data-bm="Penyewa · Shah Alam" data-en="Renter · Shah Alam">Penyewa · Shah Alam</div></div></div></div>
-        <div class="testi-card"><div class="tc-stars">★★★★★</div><div class="tc-quote" data-bm='"Bayar dengan TnG eWallet, ambil kereta sendiri, hantar balik — semua tanpa jumpa sesiapa. Truly contactless and very convenient!"' data-en='"Paid with TnG eWallet, self-pickup, self-return — all without meeting anyone. Truly contactless and very convenient!"'>"Bayar dengan TnG eWallet, ambil kereta sendiri, hantar balik — semua tanpa jumpa sesiapa. Truly contactless and very convenient!"</div><div class="tc-author"><div class="tc-av" style="background:#3B6D11">LY</div><div><div class="tc-name">Lim Yee Wen</div><div class="tc-role" data-bm="Penyewa · Pulau Pinang" data-en="Renter · Pulau Pinang">Penyewa · Pulau Pinang</div></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq-section" id="faq">
-    <div class="faq-inner container reveal">
-      <div class="section-eyebrow" data-bm="Soalan Lazim" data-en="FAQ">Soalan Lazim</div>
-      <div class="section-title" data-bm="Ada Soalan? Kami Ada Jawapan." data-en="Questions? We Have Answers.">Ada Soalan? Kami Ada Jawapan.</div>
-      <div class="faq-tabs">
-        <button class="faq-tab-btn active" onclick="filterFaq(this,'all')" data-bm="Semua" data-en="All">Semua</button>
-        <button class="faq-tab-btn" onclick="filterFaq(this,'penyewa')" data-bm="Penyewa" data-en="Renter">Penyewa</button>
-        <button class="faq-tab-btn" onclick="filterFaq(this,'host')" data-bm="Host" data-en="Host">Host</button>
-        <button class="faq-tab-btn" onclick="filterFaq(this,'insurans')" data-bm="Insurans" data-en="Insurance">Insurans</button>
-      </div>
-      <div class="faq-list" id="faqList">
-        <div class="faq-item" data-cat="penyewa">
-          <button class="faq-q" onclick="toggleFaq(this)"><span data-bm="Apa dokumen diperlukan untuk sewa kereta?" data-en="What documents are needed to rent a car?">Apa dokumen diperlukan untuk sewa kereta?</span><div class="faq-icon">+</div></button>
-          <div class="faq-answer"><div class="faq-answer-inner" data-bm="Anda hanya perlukan MyKad (IC) dan lesen memandu yang sah. Semua verifikasi dilakukan dalam app — tiada perlu fotostat atau hantar dokumen fizikal. Proses mengambil masa kurang 5 minit." data-en="You only need your MyKad (IC) and a valid driving license. All verification is done in the app — no photocopying or physical documents required. The process takes less than 5 minutes.">Anda hanya perlukan MyKad (IC) dan lesen memandu yang sah. Semua verifikasi dilakukan dalam app — tiada perlu fotostat atau hantar dokumen fizikal. Proses mengambil masa kurang 5 minit.</div></div>
-        </div>
-        <div class="faq-item" data-cat="penyewa">
-          <button class="faq-q" onclick="toggleFaq(this)"><span data-bm="Boleh saya bawa kereta ke luar negeri?" data-en="Can I take the car overseas?">Boleh saya bawa kereta ke luar negeri?</span><div class="faq-icon">+</div></button>
-          <div class="faq-answer"><div class="faq-answer-inner" data-bm="Pada masa ini, DRIVEMATE membenarkan perjalanan dalam Malaysia sahaja (termasuk ke Singapura dengan kelulusan khas host). Perjalanan ke Thailand memerlukan kebenaran tambahan dan dikenakan caj lebihan. Sila hubungi support untuk butiran." data-en="Currently, DRIVEMATE only allows trips within Malaysia (including Singapore with special host approval). Trips to Thailand require additional permission and incur extra charges. Please contact support for details.">Pada masa ini, DRIVEMATE membenarkan perjalanan dalam Malaysia sahaja (termasuk ke Singapura dengan kelulusan khas host). Perjalanan ke Thailand memerlukan kebenaran tambahan dan dikenakan caj lebihan. Sila hubungi support untuk butiran.</div></div>
-        </div>
-        <div class="faq-item" data-cat="penyewa">
-          <button class="faq-q" onclick="toggleFaq(this)"><span data-bm="Boleh saya batalkan tempahan selepas dibuat?" data-en="Can I cancel a booking after making it?">Boleh saya batalkan tempahan selepas dibuat?</span><div class="faq-icon">+</div></button>
-          <div class="faq-answer"><div class="faq-answer-inner" data-bm="Ya — pembatalan percuma jika dibuat lebih 24 jam sebelum tarikh sewa. Pembatalan dalam masa 24 jam dikenakan caj 50% daripada nilai tempahan. Sekiranya host yang membatalkan, anda mendapat bayaran balik penuh dalam 3 hari bekerja." data-en="Yes — free cancellation if made more than 24 hours before the rental date. Cancellations within 24 hours incur a 50% charge. If the host cancels, you receive a full refund within 3 business days.">Ya — pembatalan percuma jika dibuat lebih 24 jam sebelum tarikh sewa. Pembatalan dalam masa 24 jam dikenakan caj 50% daripada nilai tempahan. Sekiranya host yang membatalkan, anda mendapat bayaran balik penuh dalam 3 hari bekerja.</div></div>
-        </div>
-        <div class="faq-item" data-cat="host">
-          <button class="faq-q" onclick="toggleFaq(this)"><span data-bm="Berapa komisen yang diambil DRIVEMATE?" data-en="What commission does DRIVEMATE take?">Berapa komisen yang diambil DRIVEMATE?</span><div class="faq-icon">+</div></button>
-          <div class="faq-answer"><div class="faq-answer-inner" data-bm="DRIVEMATE mengenakan yuran platform sebanyak 15% daripada setiap tempahan. Yuran ini merangkumi insurans, sokongan pelanggan 24/7, pemprosesan bayaran, dan pemasaran platform. Host menerima 85% bersih." data-en="DRIVEMATE charges a 15% platform fee per booking. This covers insurance, 24/7 customer support, payment processing, and platform marketing. Hosts receive a clean 85%.">DRIVEMATE mengenakan yuran platform sebanyak 15% daripada setiap tempahan. Yuran ini merangkumi insurans, sokongan pelanggan 24/7, pemprosesan bayaran, dan pemasaran platform. Host menerima 85% bersih.</div></div>
-        </div>
-        <div class="faq-item" data-cat="host">
-          <button class="faq-q" onclick="toggleFaq(this)"><span data-bm="Bagaimana jika kereta saya rosak semasa disewa?" data-en="What if my car is damaged during a rental?">Bagaimana jika kereta saya rosak semasa disewa?</span><div class="faq-icon">+</div></button>
-          <div class="faq-answer"><div class="faq-answer-inner" data-bm="DRIVEMATE Shield melindungi kereta anda sehingga RM150,000. Proses tuntutan dibuat dalam app dan diselesaikan dalam 5–7 hari bekerja. Anda juga dilindungi daripada tuntutan pihak ketiga." data-en="DRIVEMATE Shield protects your car up to RM150,000. Claims are made in the app and resolved within 5–7 business days. You are also protected against third-party claims.">DRIVEMATE Shield melindungi kereta anda sehingga RM150,000. Proses tuntutan dibuat dalam app dan diselesaikan dalam 5–7 hari bekerja. Anda juga dilindungi daripada tuntutan pihak ketiga.</div></div>
-        </div>
-        <div class="faq-item" data-cat="insurans">
-          <button class="faq-q" onclick="toggleFaq(this)"><span data-bm="Apakah yang dilindungi oleh DRIVEMATE Shield?" data-en="What does DRIVEMATE Shield cover?">Apakah yang dilindungi oleh DRIVEMATE Shield?</span><div class="faq-icon">+</div></button>
-          <div class="faq-answer"><div class="faq-answer-inner" data-bm="DRIVEMATE Shield merangkumi: kerosakan kereta (sehingga RM150k), kecurian, kemalangan pihak ketiga, dan kecemasan di tepi jalan (towing percuma). Tidak dilindungi: kerosakan disengajakan dan bencana alam (banjir, taufan)." data-en="DRIVEMATE Shield covers: car damage (up to RM150k), theft, third-party accidents, and roadside emergencies (free towing). Not covered: intentional damage and natural disasters (floods, storms).">DRIVEMATE Shield merangkumi: kerosakan kereta (sehingga RM150k), kecurian, kemalangan pihak ketiga, dan kecemasan di tepi jalan (towing percuma). Tidak dilindungi: kerosakan disengajakan dan bencana alam (banjir, taufan).</div></div>
-        </div>
-      </div>
-      <div class="faq-more">
-        <button class="faq-more-btn" data-bm="Masih ada soalan lain? Hubungi kami →" data-en="Still have questions? Contact us →">Masih ada soalan lain? Hubungi kami →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- APP DOWNLOAD -->
-  <div class="app-section reveal" id="app">
-    <div class="app-bg"></div>
-    <div class="app-content">
-      <div class="section-eyebrow" data-bm="Muat Turun App" data-en="Download App">Muat Turun App</div>
-      <div style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-1px;line-height:1.2;color:#fff;max-width:420px" data-bm="Perjalanan Terbaik Bermula di Sini" data-en="The Best Journey Starts Here">Perjalanan Terbaik Bermula di Sini</div>
-      <div style="font-size:0.95rem;color:rgba(255,255,255,0.42);line-height:1.75;margin-top:0.6rem;font-weight:300;max-width:400px" data-bm="Lebih 220,000 pengguna telah mempercayai DRIVEMATE. Bergabunglah hari ini — percuma selamanya." data-en="Over 220,000 users already trust DRIVEMATE. Join today — free forever.">Lebih 220,000 pengguna telah mempercayai DRIVEMATE. Bergabunglah hari ini — percuma selamanya.</div>
-      <div class="app-features">
-        <div class="app-feat"><div class="af-check">✓</div><span data-bm="Unlock kereta terus dari telefon anda" data-en="Unlock cars directly from your phone">Unlock kereta terus dari telefon anda</span></div>
-        <div class="app-feat"><div class="af-check">✓</div><span data-bm="Notifikasi masa nyata untuk host dan penyewa" data-en="Real-time notifications for hosts and renters">Notifikasi masa nyata untuk host dan penyewa</span></div>
-        <div class="app-feat"><div class="af-check">✓</div><span data-bm="Dashboard pendapatan host yang lengkap" data-en="Complete host earnings dashboard">Dashboard pendapatan host yang lengkap</span></div>
-        <div class="app-feat"><div class="af-check">✓</div><span data-bm="Sokongan 24/7 dalam app (BM &amp; EN)" data-en="24/7 in-app support (BM &amp; EN)">Sokongan 24/7 dalam app (BM &amp; EN)</span></div>
-        <div class="app-feat"><div class="af-check">✓</div><span data-bm="Bayar via TnG, GrabPay, Visa &amp; Mastercard" data-en="Pay via TnG, GrabPay, Visa &amp; Mastercard">Bayar via TnG, GrabPay, Visa &amp; Mastercard</span></div>
-      </div>
-      <div class="dl-btns">
-        <div class="dl-btn"><div class="dl-icon">&#xF8FF;</div><div><span class="dl-sub" data-bm="Muat turun di" data-en="Download on">Muat turun di</span><span class="dl-name">App Store</span></div></div>
-        <div class="dl-btn"><div class="dl-icon">&#9654;</div><div><span class="dl-sub" data-bm="Dapatkan di" data-en="Get it on">Dapatkan di</span><span class="dl-name">Google Play</span></div></div>
-      </div>
-    </div>
-    <div class="app-phone-wrap">
-      <div class="phone-frame">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <div class="ps-bar"><div class="ps-logo">Drive<span>mate</span></div><div class="ps-avatar"></div></div>
-          <div class="ps-search" data-bm="Cari kereta di KL..." data-en="Search cars in KL...">Cari kereta di KL...</div>
-          <div class="ps-card"><div class="ps-card-img psi-1">🚗</div><div class="ps-card-body"><div class="pscb-name">Perodua Myvi 1.5L</div><div class="pscb-meta"><span class="pscb-price">RM75/hari</span><span class="pscb-stars">★ 4.9</span></div></div></div>
-          <div class="ps-card"><div class="ps-card-img psi-2">🚙</div><div class="ps-card-body"><div class="pscb-name">Honda CR-V 2023</div><div class="pscb-meta"><span class="pscb-price">RM175/hari</span><span class="pscb-stars">★ 4.8</span></div></div></div>
-          <button class="ps-cta" data-bm="Lihat 48 Kereta Lagi" data-en="View 48 More Cars">Lihat 48 Kereta Lagi</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">DRIVE<span>MATE</span></div>
-        <div class="footer-tagline" data-bm="Your journey companion — jelajah Malaysia bersama kami" data-en="Your journey companion — explore Malaysia with us">Your journey companion — jelajah Malaysia bersama kami</div>
-        <div class="footer-about" data-bm="DRIVEMATE menghubungkan pemilik kereta dengan penyewa di seluruh Malaysia. Tiada ejen, tiada kaunter — semuanya melalui app." data-en="DRIVEMATE connects car owners with renters across Malaysia. No agents, no counters — everything through the app.">DRIVEMATE menghubungkan pemilik kereta dengan penyewa di seluruh Malaysia. Tiada ejen, tiada kaunter — semuanya melalui app.</div>
-        <div class="social-icons">
-          <div class="soc-btn">f</div>
-          <div class="soc-btn">in</div>
-          <div class="soc-btn">ig</div>
-          <div class="soc-btn">tt</div>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4 data-bm="Penyewa" data-en="Renters">Penyewa</h4>
-        <ul>
-          <li><a href="#cars" data-bm="Cari Kereta" data-en="Find a Car">Cari Kereta</a></li>
-          <li><a href="#how" data-bm="Cara Sewa" data-en="How to Rent">Cara Sewa</a></li>
-          <li><a href="#" data-bm="DRIVEMATE Shield" data-en="DRIVEMATE Shield">DRIVEMATE Shield</a></li>
-          <li><a href="#faq" data-bm="Soalan Lazim" data-en="FAQ">Soalan Lazim</a></li>
-          <li><a href="#" data-bm="Harga &amp; Yuran" data-en="Pricing &amp; Fees">Harga &amp; Yuran</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4 data-bm="Host" data-en="Hosts">Host</h4>
-        <ul>
-          <li><a href="#calc" data-bm="Daftar Kereta" data-en="List Your Car">Daftar Kereta</a></li>
-          <li><a href="#calc" data-bm="Kalkulator Pendapatan" data-en="Earnings Calculator">Kalkulator Pendapatan</a></li>
-          <li><a href="#" data-bm="Panduan Host" data-en="Host Guide">Panduan Host</a></li>
-          <li><a href="#" data-bm="Program Bonus" data-en="Bonus Program">Program Bonus</a></li>
-          <li><a href="#" data-bm="Komuniti Host" data-en="Host Community">Komuniti Host</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4 data-bm="Syarikat" data-en="Company">Syarikat</h4>
-        <ul>
-          <li><a href="#" data-bm="Tentang Kami" data-en="About Us">Tentang Kami</a></li>
-          <li><a href="#" data-bm="Blog &amp; Berita" data-en="Blog &amp; News">Blog &amp; Berita</a></li>
-          <li><a href="#" data-bm="Kerjaya" data-en="Careers">Kerjaya</a></li>
-          <li><a href="#" data-bm="Media &amp; Press" data-en="Media &amp; Press">Media &amp; Press</a></li>
-          <li><a href="#" data-bm="Hubungi Kami" data-en="Contact Us">Hubungi Kami</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy" data-bm="© 2025 DRIVEMATE Mobility Sdn. Bhd. (1234567-X) — Hak cipta terpelihara." data-en="© 2025 DRIVEMATE Mobility Sdn. Bhd. (1234567-X) — All rights reserved.">© 2025 DRIVEMATE Mobility Sdn. Bhd. (1234567-X) — Hak cipta terpelihara.</div>
-      <div class="footer-badges">
-        <div class="f-badge">App Store</div>
-        <div class="f-badge">Google Play</div>
-        <div class="f-badge">SSM ✓</div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    /* ── LANGUAGE ── */
-    let currentLang = 'bm';
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
-      document.getElementById('btnBM').className = 'lang-btn' + (lang === 'bm' ? ' active' : '');
-      document.getElementById('btnEN').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
-      document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
-        var val = el.getAttribute('data-' + lang);
-        if (el.tagName === 'INPUT' || el.tagName === 'OPTION') {
-          el.placeholder = val;
-          if (el.tagName === 'OPTION') el.textContent = val;
-        } else {
-          el.innerHTML = val;
-        }
-      });
-      updateCalcLabels();
-    }
-
-    function updateCalcLabels() {
-      var d = currentLang === 'en' ? ' days' : ' hari';
-      var c = currentLang === 'en' ? ' car(s)' : ' kereta';
-      document.getElementById('rvDays').textContent = document.getElementById('rDays').value + d;
-      document.getElementById('rvCars').textContent = document.getElementById('rCars').value + c;
-    }
-
-    /* ── CALCULATOR ── */
-    function calcIncome() {
-      var price = parseInt(document.getElementById('rPrice').value);
-      var days  = parseInt(document.getElementById('rDays').value);
-      var cars  = parseInt(document.getElementById('rCars').value);
-      var mult  = parseFloat(document.getElementById('rType').value);
-      var d = currentLang === 'en' ? ' days' : ' hari';
-      var c = currentLang === 'en' ? ' car(s)' : ' kereta';
-      document.getElementById('rvPrice').textContent  = 'RM ' + price;
-      document.getElementById('rvDays').textContent   = days + d;
-      document.getElementById('rvCars').textContent   = cars + c;
-      var gross  = Math.round(price * days * cars * mult);
-      var fee    = Math.round(gross * 0.15);
-      var net    = gross - fee;
-      var annual = net * 12;
-      document.getElementById('crMain').textContent   = 'RM ' + net.toLocaleString();
-      document.getElementById('crGross').textContent  = 'RM ' + gross.toLocaleString();
-      document.getElementById('crFee').textContent    = '-RM ' + fee.toLocaleString();
-      document.getElementById('crNet').textContent    = 'RM ' + net.toLocaleString();
-      document.getElementById('crAnnual').textContent = 'RM ' + annual.toLocaleString();
-    }
-    calcIncome();
-
-    /* ── HOW IT WORKS ── */
-    function showStep(idx) {
-      document.querySelectorAll('.step-tab').forEach(function(t, i) {
-        t.classList.toggle('active', i === idx);
-      });
-      document.querySelectorAll('.step-panel').forEach(function(p, i) {
-        p.classList.toggle('active', i === idx);
-      });
-    }
-
-    /* ── CAR FILTER ── */
-    function filterCars(btn, cat) {
-      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      document.querySelectorAll('#carsGrid .car-card').forEach(function(c) {
-        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
-      });
-    }
-
-    /* ── FAQ ── */
-    function toggleFaq(btn) {
-      var answer = btn.nextElementSibling;
-      var isOpen = answer.classList.contains('open');
-      document.querySelectorAll('.faq-answer').forEach(function(a) { a.classList.remove('open'); });
-      document.querySelectorAll('.faq-q').forEach(function(q) { q.classList.remove('open'); });
-      if (!isOpen) { answer.classList.add('open'); btn.classList.add('open'); }
-    }
-
-    function filterFaq(btn, cat) {
-      document.querySelectorAll('.faq-tab-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      document.querySelectorAll('.faq-item').forEach(function(item) {
-        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
-      });
-    }
-
-    /* ── MAP ── */
-    function showCity(name, statsBM, statsEN, color) {
-      document.getElementById('mciName').textContent  = name;
-      var stats = currentLang === 'en' ? statsEN : statsBM;
-      document.getElementById('mciStats').textContent = stats;
-      document.getElementById('mciStats').style.color = color;
-    }
-
-    /* ── MOBILE MENU ── */
-    function toggleMenu() {
-      var m = document.getElementById('mobileMenu');
-      m.classList.toggle('open');
-    }
-
-    /* ── SCROLL REVEAL ── */
-    var revealEls = document.querySelectorAll('.reveal');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(function(el) { observer.observe(el); });
-
-    /* ── SMOOTH PILL INPUT ── */
-    document.querySelectorAll('.pill-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.getElementById('searchLoc').value = this.textContent;
-      });
-    });
-  </script>
 </body>
 </html>
